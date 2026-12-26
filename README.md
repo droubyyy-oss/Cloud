@@ -26,11 +26,7 @@ https://raw.githubusercontent.com/droubyyy-oss/Cloud/builds/repo.json
 
 ## إضافة مصدر جديد
 
-1. انسخ مجلد `InternetArchiveProvider` باسم جديد.
-2. غيّر أسماء الكلاسات والوصف، وأعد `version` إلى 1.
-3. عدّل `mainUrl` والدوال `getMainPage` و`search` و`load` و`loadLinks`.
-
-أي مجلد فيه `build.gradle.kts` يدخل في البناء تلقائيًا.
+الخطوات كاملة، وكل ملف يحتاج تعديلًا، في [ADD_SOURCE.md](ADD_SOURCE.md).
 
 ## البناء على جهازك
 
