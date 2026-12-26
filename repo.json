@@ -1,0 +1,8 @@
+{
+  "name": "Cloud",
+  "description": "CloudStream extensions by droubyyy-oss",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/droubyyy-oss/Cloud/builds/plugins.json"
+  ]
+}
