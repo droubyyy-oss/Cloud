@@ -3,7 +3,7 @@ name: Build
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 3 * * *' # refresh the catalog every day
+    - cron: '17 */6 * * *' # refresh the catalog every 6 hours
   push:
     branches: [main]
     paths-ignore: ['*.md']
@@ -45,13 +45,19 @@ jobs:
           git commit -q -m "Build $GITHUB_SHA"
           git push --force "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" builds
 
-  # Publishes what the extensions offer as JSON on the "catalog" branch, for use in other apps.
-  catalog:
+  # Runs the extensions of this repository and of the links in repos.txt.
+  # Those can be written by anyone, so this job is not allowed to change the repository.
+  export:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
     env:
       PAGES: 10 # pages of every home page row, about 30 titles each
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v4
         with:
@@ -60,15 +66,38 @@ jobs:
 
       - name: Export
         run: |
+          set -o pipefail
           chmod +x gradlew
           ./gradlew make
-          ./gradlew :exporter:run --args="$GITHUB_WORKSPACE $RUNNER_TEMP/catalog $PAGES"
+          ./gradlew :exporter:run --args="$GITHUB_WORKSPACE $RUNNER_TEMP/catalog $PAGES" | tee export.log
+
+      - name: Show the report on the run page
+        if: always()
+        run: |
+          { echo '```'; grep -E '^(LOADED|SKIPPED|REMOVED|EXPORTED|http)' export.log || echo 'No report'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog
+          path: ${{ runner.temp }}/catalog
+          retention-days: 1
+
+  # Puts the exported JSON on the "catalog" branch, for use in other apps.
+  catalog:
+    needs: export
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog
+          path: catalog
 
       - name: Publish to the catalog branch
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          cd "$RUNNER_TEMP/catalog"
+          cd catalog
+          test -s catalog.json
           git init -q -b catalog
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

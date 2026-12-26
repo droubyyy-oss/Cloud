@@ -1,0 +1,3 @@
+# الصق هنا روابط repo.json، كل رابط في سطر. تُحمَّل كل الإضافات الموجودة في كل رابط.
+# السطر الذي يبدأ بعلامة # لا يُستخدم. لتفعيل المثال التالي احذف العلامة من أوله:
+# https://raw.githubusercontent.com/recloudstream/extensions/master/repo.json

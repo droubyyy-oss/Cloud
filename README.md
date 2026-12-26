@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/droubyyy-oss/Cloud/builds/repo.json
 
 ## إضافة مصدر جديد
 
-الخطوات كاملة، وكل ملف يحتاج تعديلًا، في [ADD_SOURCE.md](ADD_SOURCE.md).
+عندك رابط `repo.json`؟ الصقه في [repos.txt](repos.txt) وتُحمَّل كل إضافاته. الخطوات كاملة، ومنها إضافة موقع عادي، في [ADD_SOURCE.md](ADD_SOURCE.md).
 
 ## البناء على جهازك
 
@@ -41,7 +41,7 @@ https://raw.githubusercontent.com/droubyyy-oss/Cloud/builds/repo.json
 
 ## استخدام المحتوى في تطبيق آخر
 
-كل يوم تُشغَّل الإضافات على GitHub ويُنشر محتواها كملف JSON يمكن لأي تطبيق قراءته، دون إدخال كود CloudStream فيه:
+كل 6 ساعات تُشغَّل الإضافات على GitHub ويُنشر محتواها كملف JSON يمكن لأي تطبيق قراءته، دون إدخال كود CloudStream فيه:
 
 ```
 https://raw.githubusercontent.com/droubyyy-oss/Cloud/catalog/catalog.json
