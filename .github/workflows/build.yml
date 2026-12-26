@@ -2,6 +2,8 @@ name: Build
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *' # refresh the catalog every day
   push:
     branches: [main]
     paths-ignore: ['*.md']
@@ -34,7 +36,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir out
-          cp */build/*.cs3 build/plugins.json repo.json out/
+          cp */build/*.cs3 */build/*.jar build/plugins.json repo.json out/
           cd out
           git init -q -b builds
           git config user.name "github-actions[bot]"
@@ -42,3 +44,34 @@ jobs:
           git add .
           git commit -q -m "Build $GITHUB_SHA"
           git push --force "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" builds
+
+  # Publishes what the extensions offer as JSON on the "catalog" branch, for use in other apps.
+  catalog:
+    runs-on: ubuntu-latest
+    env:
+      PAGES: 10 # pages of every home page row, about 30 titles each
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Export
+        run: |
+          chmod +x gradlew
+          ./gradlew make
+          ./gradlew :exporter:run --args="$GITHUB_WORKSPACE $RUNNER_TEMP/catalog $PAGES"
+
+      - name: Publish to the catalog branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/catalog"
+          git init -q -b catalog
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Catalog of $(date -u +%F)"
+          git push --force "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" catalog

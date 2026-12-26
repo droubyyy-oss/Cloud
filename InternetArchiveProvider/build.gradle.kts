@@ -10,5 +10,8 @@ cloudstream {
 
     tvTypes = listOf("Movie", "TvSeries")
     language = "en"
+
+    // Also builds a .jar, which the catalog exporter runs outside of Android.
+    isCrossPlatform = true
     iconUrl = "https://www.google.com/s2/favicons?domain=archive.org&sz=%size%"
 }

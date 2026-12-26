@@ -42,3 +42,15 @@ https://raw.githubusercontent.com/droubyyy-oss/Cloud/builds/repo.json
 ```
 
 الاختبارات تتصل بموقع archive.org الحقيقي.
+
+## استخدام المحتوى في تطبيق آخر
+
+كل يوم تُشغَّل الإضافات على GitHub ويُنشر محتواها كملف JSON يمكن لأي تطبيق قراءته، دون إدخال كود CloudStream فيه:
+
+```
+https://raw.githubusercontent.com/droubyyy-oss/Cloud/catalog/catalog.json
+```
+
+شكل البيانات وتعليمات الربط الجاهزة موجودة في [APP_PROMPT.md](APP_PROMPT.md).
+أي إضافة جديدة في هذا المستودع تدخل في الملف تلقائيًا، بشرط أن يكون فيها `isCrossPlatform = true`.
+لزيادة عدد العناوين غيّر `PAGES` في `.github/workflows/build.yml`.
