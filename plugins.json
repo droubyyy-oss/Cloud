@@ -1,0 +1,26 @@
+[
+    {
+        "iconUrl": "https://www.google.com/s2/favicons?domain=archive.org&sz=%size%",
+        "jarFileSize": 98957,
+        "fileHash": "sha256-e0cc8b9266818d1922120264a65bb768166499934f58d6247dd8d32d43e7e93f",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/droubyyy-oss/Cloud",
+        "fileSize": 25750,
+        "status": 1,
+        "language": "en",
+        "authors": [
+            "droubyyy-oss"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 1,
+        "internalName": "InternetArchiveProvider",
+        "jarUrl": "https://raw.githubusercontent.com/droubyyy-oss/Cloud/builds/InternetArchiveProvider.jar",
+        "description": "Public domain and Creative Commons films from archive.org",
+        "url": "https://raw.githubusercontent.com/droubyyy-oss/Cloud/builds/InternetArchiveProvider.cs3",
+        "name": "InternetArchiveProvider",
+        "jarHash": "sha256-679ed5e55fb4467f80edd6d6b231bbd950adf160cd451147e17766f30b373325"
+    }
+]
